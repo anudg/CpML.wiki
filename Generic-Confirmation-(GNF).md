@@ -1,11 +1,7 @@
 The GenericConfirmation section provides a minimal description of a transaction. Its expected use is in provision of a summarised description of products or instruments yet to be modelled in the TradeConfirmation.
 |Name|Usage|Type|Key/Info|Business Rule|
 ## [Document Header] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd#L10)
-|Name|Usage|Type||Business Rule|
-|GenericConfirmation: choice within mandatory section
-The ‘GenericConfirmation’ section has two additional attributes: @SchemaDescription and @SchemaVersion. The attributes describe which schema version was used to create the CpMLDocument and are used for verification.
-The attributes are mandatory but can be left blank. They are deprecated and are retained for backwards compatibility.
-|
+
 |---|---|---|---|---|
 [DocumentID] (../blob/master/v5.3.0/EFET-CoreElements-V4R2.xsd#L9)|M|IdentificationType|Info|When a party receives a Generic Confirmation with an ID unknown to the receiver then the receiver must treat this document as the initial version of a new Generic Confirmation document. Otherwise the receiver must treat this document as an amendment of an already sent Generic Confirmation document (see field “Document Version”).  
 [Document Usage](../blob/master/v5.3.0/EFET-CoreElements-V4R2.xsd#L10-L20)|M|UsageType|Info|“Test” or “Live”|
