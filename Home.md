@@ -1,4 +1,4 @@
-![CpML Logo] (http://www.cpml.org/logo.png)
+![cpml](http://www.cpml.org/logo.png)
 
 Version | Technical Committee Recommendation | Governance Board Approval | Publication
 :---:|:---:|:---:|:---:
