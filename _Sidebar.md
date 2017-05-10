@@ -1,6 +1,5 @@
-TradeConfirmation (CNF)
 BrokerConfirmation (BCN)
-GenericConfirmation (GNF)
+[Generic Confirmation (GNF)](https://github.com/anudg/CpML/wiki/Generic-Confirmation-(GNF))
 IRSTradeDetails (IRT)
 ETDTradeDetails (ETD)
 FXTradeDetails (FXT)
