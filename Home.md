@@ -4,6 +4,7 @@ Version | Technical Committee Recommendation | Governance Board Approval | Publi
 :---:|:---:|:---:|:---:
  5.3.0| September 8th 2014| October 9th 2014 | October 25th 2014
 
+
 ### Copyright notice
 
 Copyright © CpML STANDARD 2014. All Rights Reserved.
