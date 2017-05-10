@@ -1,62 +1,25 @@
-5.6	GenericConfirmation (GNF)
-The GenericConfirmation section provides a minimal description of a transaction. Its expected use is in provision of a summarised description of products or instruments yet to be modelled in the TradeConfirmation.
-Name	Usage	Type	Business Rule
-GenericConfirmation: choice within mandatory section
-The ‘GenericConfirmation’ section has two additional attributes: @SchemaDescription and @SchemaVersion. The attributes describe which schema version was used to create the CpMLDocument and are used for verification.
-The attributes are mandatory but can be left blank. They are deprecated and are retained for backwards compatibility.
-Document¬ID	M	Identification-Type	The sender assigns a unique identification to each CpMLDocument with a ‘GenericConfirmation’ section. For more information, see “CPMLDocument IDs”.
+The [Generic Confirmation] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd) provides a minimal description of a transaction. Its expected use is in provision of a summarised description of products or instruments yet to be modelled in the Trade Confirmation.
 
-Document-Usage	M	Usage¬Type	
-SenderID	M	Party¬Type	
-ReceiverID	M	PartyType	
-Receiver¬Role	M	RoleType	
-Document-Version	M	Version¬Type	
-Transaction-Type	M	Transaction-Type	
-Commodity	C	Index-Commodity-Type	•	If the primary asset class is a commodity, then this field is mandatory.
-•	Else, this field must be omitted.
-Product¬Name	M	Product¬Name-Type	
-Buyer¬Party	M	Party¬Type	Values:
-•	If ‘TransactionType’ is set to “FOR”, “FXD_SWP” or “PHYS_INX”, then this field must be the party code of the buyer.
-•	If ‘TransactionType’ is set to “FLT_SWP”, then this field must be the greater party code of the two parties to the trade.
-Alphanumeric sorting must be applied, for example, “23X------------2” is greater than “23X------------1”.
-•	If ‘TransactionType’ is set to “OPT”, “OPT_PHYS_INX”, “OPT_FIN_INX”, “OPT_FXD_SWP” or “OPT_FLT_SWP”, then this field must be the party code used for ‘OptionHolder’.
-Seller¬Party	M	Party¬Type	Values:
-•	If ‘TransactionType’ is set to “FOR”, “FXD_SWP” or “PHYS_INX”, then this field must be the party code of the seller of the trade.
-•	If ‘TransactionType’ is set to “FLT_SWP”, then this field must be the lesser party code of the two parties to the trade. 
-Alphanumeric sorting must be applied, for example, “23X------------1” is less than “23X------------2”.
-•	If ‘TransactionType’ is set to “OPT” or “OPT_PHYS_INX”, “OPT_FIN_INX”, “OPT_FXD_SWP”, “OPT_FLT_SWP”, then this field must be the party code used for ‘Option¬Writer’.
-Currency	M	Currency-Code¬Type	With boolean attribute @UseFractionUnit.
-Important: For Financial Transactions this is the settlement currency. 
-TradeDate	M	Date¬Type	
-TradeTime		Time¬Type	Time expressed in UTC.
-Trader¬Name	O	Name¬Type	
-Effective¬Date	C	DateType	The earliest of any underlying effective dates where ‘EffectiveDate’ is as defined under ISDA.
-Termination-Date	C	DateType	The latest of any underlying termination dates where ‘Termination¬Date’ is as defined under ISDA.
-Total¬Volume 	O	Quantity¬Type	The amount in physical units of measure or currency as appropriate and as further defined in the XML choice (‘Total-VolumeUnit’ or ‘TotalAmountCurrency’).
-GenericConfirmation/XSD choice: optional section
-Total¬Volume-Unit	M+CH	Unit¬Of-Measure¬Type	Used to express the ‘TotalVolume’ as a unit of physical measure for commodity asset classes, for example, Oil.
-Total¬Amount-Currency	M+CH	Currency-Code¬Type	Used for non-commodity asset classes to express the notional amount currency.
-End of XSD choice
-GenericConfirmation/OptionDetails: conditional section
-‘OptionDetails’ contains relevant information for options on physical and financial instruments.
-Occurrence:
-•	If ‘TransactionType’ is set to “OPT”, “OPT_PHYS_INX”, “OPT_FXD_SWP”, “OPT_FLT_SWP” or “OPT_FIN_INX”, then this section is mandatory.
-•	Else, the section must be omitted.
-Strike¬Price	M	PriceType	
-Strike¬Price-Currency	M	Currency-Code¬Type	
-Strike¬Price-Per¬Unit¬Of-Measure	O	s30	
-Premium-Currency	M	Currency-Code¬Type	
-Total¬Premium-Value	M	PriceType	This field must be rounded to 2 decimal places.
-Exercise¬Date-Time	M	Clock¬Date-Time¬Type	This must be the only or last exercise date of the option, that is, the expiration date. Must be expressed in UTC.
+## [Document Header] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd#L10)
+|Name|Usage|Type|Key/Info|Business Rule|
+|---|---|---|---|---|
+[DocumentID] (../blob/master/v5.3.0/EFET-CoreElements-V4R2.xsd#L9)|M|IdentificationType|Info|When a party receives a Generic Confirmation with an ID unknown to the receiver then the receiver must treat this document as the initial version of a new Generic Confirmation document. Otherwise the receiver must treat this document as an amendment of an already sent Generic Confirmation document (see field “Document Version”).  
+[Document Usage](../blob/master/v5.3.0/EFET-CoreElements-V4R2.xsd#L10-L20)|M|UsageType|Info|“Test” or “Live”|
+[SenderID](../blob/master/v5.3.0/EFET-CoreElements-V4R2.xsd#L11)|M|PartyType|Info|Party code of Sender
+|[ReceiverID](../blob/master/v5.3.0/EFET-CoreElements-V4R2.xsd#L12)|M|PartyType|Info|Party code of Receiver
+|[Receiver Role](../blob/master/v5.3.0/EFET-CoreElements-V4R2.xsd#L13)|M|RoleType|Info|Trader role applies if the document is being sent to the other party involved in the trade. Agent role applies if the document is in effect a carbon copy of the main confirmation document.
 
-Exercise¬Time-Zone	O	TimeZone-Offset¬Type	Must be an offset to UTC.
-End of OptionDetails 
-GenericConfirmation/Attachment: optional section
-This section can be used to attach paper confirmations, e.g. a PDF document, to the GenericConfirmation definition. Attachments must be provided in a compressed format. The allowed compression me¬thods are gzip or zip.
-Mime¬Type	M	Attachment-Mime¬Type	‘MimeType’ must refer to the MIME type of the compressed document, for example, “application/zip” or “application/x-gzip”. 
-Filename	M	Filename¬Type	‘Filename’ must refer to the actual name and type of the uncompressed document, for example, “attachment.pdf”. The file name must contain a supported extension, for example, “.pdf”. 
-Document-Description	M	Document-Description-Type	
-Attachment-Data	M	base64Binary	An attached file that is encoded in Base64 format. The allowed compression me¬thods are gzip or zip.
-Note: It is recom¬men¬ded to compress the attachment before applying Base64 encoding to reduce the overall size of the document.
-End of Attachment
-End of GenericConfirmation
+## [Document Body] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd#L10)
+|Name|Usage|Type|Key/Info|Business Rule|
+|---|---|---|---|---|
+|[Document Version] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd#L11)|M|VersionType|Info|The version number is always associated with the Document ID. It is used to distinguish and order the initial Generic Confirmation document and all its amendments over time. A fixed first version number for the initial Generic Confirmation document is not defined (see field “Document ID”).
+|[TransactionType] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd#L12)|M|[Transaction-Type] (../blob/master/v5.3.0/EFET-CoreCmpts-V4R2.xsd#L712)|Key|
+|[Commodity] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd#L13)|C|IndexCommodityType|Key|If the primary asset class is a “Commodity” then this field mandatory; else must be omitted.
+|[Product Name] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd#L14)|M|[ProductNameType] (../blob/master/v5.3.0/EFET-CoreCmpts-V4R2.xsd#L576)|Info
+|[Buyer Party] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd#L15)|M|[PartyType] (../blob/master/v5.3.0/EFET-CoreCmpts-V4R2.xsd#L532)|Key
+|[Seller Party] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd#L16)|M|[PartyType] (../blob/master/v5.3.0/EFET-CoreCmpts-V4R2.xsd#L532)|Key
+|[Currency] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd#L17)|M|CurrencyCodeType|Key|With boolean Attribute “UseFractionUnit” to indicate that “Pence” is used instead of “GBP”. N.B. For Financial Transactions this is the “Settlement Currency”
+|[Trade Date] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd#L18)|M|DateType|Key|This date in UTC.The trade date MUST be the calendar date, not the commodity date. So a trade  truck at 0100hrs on sept 11th should be should have a trade date of 11th even though in the commodity date may still be the 10th. An example is the UK Gas day which runs from D+0 06:00 to D+1 06:00.
+|[Trade Time] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd#L19)|O|TimeType|Info|This time is expressed in UTC.
+|[Trader Name] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd#L20)|O|[NameType](../blob/master/v5.3.0/EFET-CoreCmpts-V4R2.xsd#L496)|Info
+|[Effective Date] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd#L22)|C|DateType|Key|The earliest of any underlying effective dates where “Effective Date” is as defined under ISDA.
