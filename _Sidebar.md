@@ -1,0 +1,6 @@
+TradeConfirmation (CNF)
+BrokerConfirmation (BCN)
+GenericConfirmation (GNF)
+IRSTradeDetails (IRT)
+ETDTradeDetails (ETD)
+FXTradeDetails (FXT)
