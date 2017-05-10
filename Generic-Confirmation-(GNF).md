@@ -1,4 +1,4 @@
-The [Generic Confirmation] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd) provides a minimal description of a transaction. Its expected use is in provision of a summarised description of products or instruments yet to be modelled in the Trade Confirmation.
+The GenericConfirmation section provides a minimal description of a transaction. Its expected use is in provision of a summarised description of products or instruments yet to be modelled in the TradeConfirmation.
 
 ## [Document Header] (../blob/master/v5.3.0/EFET-GNF-V4R2.xsd#L10)
 |Name|Usage|Type|Key/Info|Business Rule|
